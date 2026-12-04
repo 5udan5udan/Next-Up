@@ -2,6 +2,7 @@
 import {distanceMiles} from '../utils/distance'
 
 const ENDPOINTS = [
+    ...(import.meta.env.PROD ? ['/api/overpass'] : []),
     'https://overpass-api.de/api/interpreter',
     'https://overpass.kumi.systems/api/interpreter', //backup servers
     'https://overpass.private.coffee/api/interpreter',
