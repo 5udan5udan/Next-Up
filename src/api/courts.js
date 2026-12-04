@@ -16,6 +16,7 @@ const CACHE_HOURS = 24
 export const SEARCH_RADIUS_METERS = 8000        //roughly 5 miles
 const SNAPSHOTS = [
     {file: '/snapshots/lexington-sc.json', lat: 33.98154, lon: -81.23621},
+    {file: '/snapshots/denver-co.json', lat: 39.73915, lon: -104.9847},
 ]
 const USE_SNAPSHOTS_FIRST = true        //demo mode using saved copy before requesting from servers
 

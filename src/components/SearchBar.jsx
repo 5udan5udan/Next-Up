@@ -17,10 +17,10 @@ export default function SearchBar({ onSearch }) {
         <form className="search-bar" onSubmit={handleSubmit}>
             <input
                 type="text"
-                placeholder="Search a city..."
+                placeholder="Search a city or ZIP code"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                aria-label="Search a city"
+                aria-label="Search a city or ZIP code"
             />
             <button type="submit">Search</button>
         </form>

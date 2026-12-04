@@ -6,6 +6,7 @@ import CourtList from './components/CourtList';
 import FilterChips from './components/FilterChips';
 import {getWeather} from './api/weather';
 import CourtMap from './components/CourtMap';
+import CourtModal from './components/CourtModal';
 
 export default function App() {
   //App owns the shared state.....child components get it through props
@@ -16,6 +17,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(null);
   const [filter, setFilter] = useState('all');
   const [weather, setWeather] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   
 
   //runs when <SearchBar /> submits: city -> coordinates -> nearby courts
@@ -23,6 +25,7 @@ export default function App() {
     setIsLoading(true)
     setError('')    //clear errors from previous search(es)
     setSelectedId(null)   //new search clears the old selection
+    setIsModalOpen(false) //new search closes any open court
     try {
       const place = await geocodeCity(city)
       setLocation(place)
@@ -44,11 +47,13 @@ export default function App() {
 
   function handleSelect(court) {
     setSelectedId(court.id)
-    console.log('Selected:', court)
+    setIsModalOpen(true)
   }
 
 const visibleCourts =
   filter === 'all' ? courts : courts.filter((court) => court.type === filter)
+
+const selectedCourt = courts.find((court) => court.id === selectedId)
 
 const counts = {
   all: courts.length,
@@ -94,6 +99,13 @@ return (
           selectedId={selectedId}
           onSelect={handleSelect}
         />
+      {isModalOpen && selectedCourt && (
+        <CourtModal
+          court={selectedCourt}
+          weather={weather}
+          onClose={() => setIsModalOpen(false)}
+        />
+      )}
       </div>
     </main>
   </div>
