@@ -1,0 +1,101 @@
+import { useState } from 'react';
+import SearchBar from './components/SearchBar';
+import { geocodeCity } from './api/geocode';
+import {findCourts} from './api/courts';
+import CourtList from './components/CourtList';
+import FilterChips from './components/FilterChips';
+import {getWeather} from './api/weather';
+import CourtMap from './components/CourtMap';
+
+export default function App() {
+  //App owns the shared state.....child components get it through props
+  const [location, setLocation] = useState(null);
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [courts, setCourts] = useState([]);
+  const [selectedId, setSelectedId] = useState(null);
+  const [filter, setFilter] = useState('all');
+  const [weather, setWeather] = useState(null);
+  
+
+  //runs when <SearchBar /> submits: city -> coordinates -> nearby courts
+  async function handleSearch(city) {
+    setIsLoading(true)
+    setError('')    //clear errors from previous search(es)
+    setSelectedId(null)   //new search clears the old selection
+    try {
+      const place = await geocodeCity(city)
+      setLocation(place)
+      const [results, forecast] = await Promise.all([
+        findCourts(place),
+        getWeather(place).catch(() => null), 
+      ])
+      setCourts(results)
+      setWeather(forecast)
+    } catch (err) {
+      setError(err.message)    //geocodeCity throws a readable message
+      setLocation(null)        //don't leave last search's results showing
+      setCourts([])
+      setWeather(null)
+    } finally {
+      setIsLoading(false)     //runs whether search worked or failed
+    }
+  }
+
+  function handleSelect(court) {
+    setSelectedId(court.id)
+    console.log('Selected:', court)
+  }
+
+const visibleCourts =
+  filter === 'all' ? courts : courts.filter((court) => court.type === filter)
+
+const counts = {
+  all: courts.length,
+  outdoor: courts.filter((court) => court.type === 'outdoor').length,
+  indoor: courts.filter((court) => court.type === 'indoor').length,
+}
+
+return (
+  // "is-home" = spinning globe screen, "is-results" = list beside the map
+  <div className={`app ${location ? 'is-results' : 'is-home'}`}>
+    <header className="app-header">
+      <h1 className="logo">NEXT <span>UP</span></h1>
+      <SearchBar onSearch={handleSearch} />
+    </header>
+
+    {isLoading && !location && <p className="status">Searching...</p>}
+    {error && <p className="status error">{error}</p>}
+
+    <main className="app-main">
+      {location && (
+        <div className="list-panel">
+          {isLoading ? (
+            <p className="status">Finding courts...</p>
+          ) : (
+            <>
+              <FilterChips filter={filter} counts={counts} onFilterChange={setFilter} />
+              <CourtList
+                courts={visibleCourts}
+                weather={weather}
+                selectedId={selectedId}
+                onSelect={handleSelect}
+              />
+            </>
+          )}
+        </div>
+      )}
+
+      <div className="map-panel">
+        <CourtMap
+          center={location}
+          isSpinning={!location}
+          courts={visibleCourts}
+          selectedId={selectedId}
+          onSelect={handleSelect}
+        />
+      </div>
+    </main>
+  </div>
+)
+}

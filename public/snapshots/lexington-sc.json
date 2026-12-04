@@ -1,0 +1,371 @@
+{
+ "version": 0.6,
+ "generator": "Next Up snapshot (merged from overpass-turbo exports)",
+ "snapshot_date": "2026-12-03",
+ "center": {
+  "lat": 33.98154,
+  "lon": -81.23621
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 12700735342,
+   "lat": 33.9760818,
+   "lon": -81.26158,
+   "tags": {
+    "addr:city": "Lexington",
+    "addr:housenumber": "213",
+    "addr:postcode": "29072",
+    "addr:state": "SC",
+    "addr:street": "Barr Road",
+    "leisure": "sports_centre",
+    "name": "Barr Road Sports Complex",
+    "operator": "Lexington County Recreation & Aging Commission",
+    "operator:type": "government",
+    "phone": "+1-803-785-7588"
+   }
+  },
+  {
+   "type": "way",
+   "id": 282836190,
+   "center": {
+    "lat": 33.975886,
+    "lon": -81.1558752
+   },
+   "tags": {
+    "leisure": "sports_centre",
+    "name": "Skate Station USA",
+    "sport": "skating"
+   }
+  },
+  {
+   "type": "way",
+   "id": 468193843,
+   "center": {
+    "lat": 33.9504188,
+    "lon": -81.1643606
+   },
+   "tags": {
+    "leisure": "sports_centre",
+    "name": "West Columbia Soccer Complex"
+   }
+  },
+  {
+   "type": "way",
+   "id": 507688745,
+   "center": {
+    "lat": 33.9644051,
+    "lon": -81.2286146
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 536168717,
+   "center": {
+    "lat": 34.0077528,
+    "lon": -81.1650997
+   },
+   "tags": {
+    "access": "permissive",
+    "leisure": "pitch",
+    "name": "Meadow Glen Middle Basketball Court",
+    "sport": "basketball",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 537816242,
+   "center": {
+    "lat": 33.9897394,
+    "lon": -81.2311985
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 543218002,
+   "center": {
+    "lat": 33.938786,
+    "lon": -81.2275944
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 543312997,
+   "center": {
+    "lat": 33.9445019,
+    "lon": -81.1890072
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 543938280,
+   "center": {
+    "lat": 34.0041937,
+    "lon": -81.1681013
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 543938282,
+   "center": {
+    "lat": 34.004567,
+    "lon": -81.1683272
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 544589496,
+   "center": {
+    "lat": 34.0111382,
+    "lon": -81.1584247
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 545040564,
+   "center": {
+    "lat": 33.9344082,
+    "lon": -81.2898194
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 545142947,
+   "center": {
+    "lat": 33.9369305,
+    "lon": -81.2395712
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 545898761,
+   "center": {
+    "lat": 34.0082634,
+    "lon": -81.2258075
+   },
+   "tags": {
+    "leisure": "sports_centre",
+    "name": "Palmetto Athletic Center"
+   }
+  },
+  {
+   "type": "way",
+   "id": 548252076,
+   "center": {
+    "lat": 33.9624672,
+    "lon": -81.2885528
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 548341259,
+   "center": {
+    "lat": 34.0202333,
+    "lon": -81.2121671
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 548341265,
+   "center": {
+    "lat": 34.0214621,
+    "lon": -81.2134248
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 548374126,
+   "center": {
+    "lat": 33.9847569,
+    "lon": -81.2327097
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 550535071,
+   "center": {
+    "lat": 33.9575351,
+    "lon": -81.1750679
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 556534829,
+   "center": {
+    "lat": 33.983562,
+    "lon": -81.2462071
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 556534831,
+   "center": {
+    "lat": 33.9834627,
+    "lon": -81.2462316
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 563130320,
+   "center": {
+    "lat": 33.985272,
+    "lon": -81.1584629
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 563130321,
+   "center": {
+    "lat": 33.9852287,
+    "lon": -81.1585853
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 638873788,
+   "center": {
+    "lat": 33.9381763,
+    "lon": -81.2286699
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 638903456,
+   "center": {
+    "lat": 33.9144986,
+    "lon": -81.2151044
+   },
+   "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "basketball",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857496129,
+   "center": {
+    "lat": 34.0107248,
+    "lon": -81.2660683
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "way",
+   "id": 918973250,
+   "center": {
+    "lat": 33.9605611,
+    "lon": -81.2946329
+   },
+   "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5368295989,
+   "lat": 33.9789711,
+   "lon": -81.2285723,
+   "tags": {
+    "amenity": "community_centre",
+    "name": "Lexington Interfaith Community Services"
+   }
+  },
+  {
+   "type": "way",
+   "id": 544006500,
+   "center": {
+    "lat": 33.9870206,
+    "lon": -81.2471496
+   },
+   "tags": {
+    "building": "yes",
+    "leisure": "yes",
+    "name": "Lexington Leisure Center"
+   }
+  }
+ ]
+}
