@@ -3,8 +3,8 @@
 const ENDPOINTS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.private.coffee/api/interpreter',
-  'https://maps.mail.ru/osm.tools/overpass/apiinterpreter',
-  'https://overpass.kumi.systems/api.interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/apiinterpreter',
+  'https://overpass.kumi.systems/api/interpreter',
 ]
 
 // identifies the app to Overpass's admins, as their usage policy asks.
@@ -13,6 +13,7 @@ const HEADERS = {
   'Referer': 'https://github.com/5udan5udan/Next-Up',
   'Accept': '*/*',
   'Content-Type': 'application/x-www-form-urlencoded',
+}
 
 export async function POST(request) {
   const body = await request.text() // the "data=..." query the app sends
