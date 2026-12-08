@@ -2,11 +2,17 @@
 //Server code can send a proper User-Agent (public Overpass servers now require) browsers can't
 const ENDPOINTS = [
   'https://overpass-api.de/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm.tools/overpass/apiinterpreter',
+  'https://overpass.kumi.systems/api.interpreter',
 ]
 
 // identifies the app to Overpass's admins, as their usage policy asks.
-const USER_AGENT = 'NextUp/1.0 (student project; https://github.com/5udan5udan/next-up)'
+const HEADERS = {
+  'User-Agent': 'NextUp/1.0 (student project; +https://github.com/5udan5udan/Next-Up)',
+  'Referer': 'https://github.com/5udan5udan/Next-Up',
+  'Accept': '*/*',
+  'Content-Type': 'application/x-www-form-urlencoded',
 
 export async function POST(request) {
   const body = await request.text() // the "data=..." query the app sends
@@ -20,21 +26,28 @@ export async function POST(request) {
     try {
       const response = await fetch(url, {
         method: 'POST',
-        headers: {
-          'User-Agent': USER_AGENT,
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
+        headers: HEADERS,
         body,
         signal: AbortSignal.timeout(25000), // give up on this server after 25 seconds
       })
-      if (!response.ok) continue
 
       const text = await response.text()
-      if (!text.trim().startsWith('{')) continue // an HTML error page, not JSON: try the next one
 
+      //log why each server failed, so Vercel's logs tab shows the underlying reason
+      if (!response.ok) {
+        console.log(`[overpass] ${url} -> ${response.status}: ${text.slice(0, 200)}`)
+        continue
+      }
+
+      if (!text.trim().startsWith('{')) {
+        console.log(`[overpass] ${url} -> not JSON: ${text.slice(0, 200)}`)
+        continue
+      }
+
+      console.log(`[overpass] ${url} -> OK`)
       return new Response(text, { headers: { 'Content-Type': 'application/json' } })
-    } catch {
-      // Network error or timeout: try the next server.
+    } catch (err) {
+      console.log(`[overpass] ${url} -> network error: ${err.name} ${err.message}`)
     }
   }
 
