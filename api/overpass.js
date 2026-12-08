@@ -3,7 +3,7 @@
 const ENDPOINTS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.private.coffee/api/interpreter',
-  'https://maps.mail.ru/osm/tools/overpass/apiinterpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
 ]
 
@@ -29,7 +29,7 @@ export async function POST(request) {
         method: 'POST',
         headers: HEADERS,
         body,
-        signal: AbortSignal.timeout(25000), // give up on this server after 25 seconds
+        signal: AbortSignal.timeout(url.includes('overpass-api.de') ? 55000 : 10000), //main server can be slow during busy periods; mirrors answer fast or not at all
       })
 
       const text = await response.text()

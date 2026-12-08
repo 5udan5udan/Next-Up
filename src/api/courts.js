@@ -81,7 +81,7 @@ async function fetchFromOverpass(query) {
                 const response = await fetch(url, {
                     method: 'POST', 
                     body,
-                    signal: AbortSignal.timeout(15000), //give up on current server after 15 seconds
+                    signal: AbortSignal.timeout(url === '/api/overpass' ? 90000 : 15000), //proxy may wait up to a minute and a half on busy server; others get 15 seconds
                 })
                 if (!response.ok) continue          //busy/error, try the next server
                 const data = await response.json()
