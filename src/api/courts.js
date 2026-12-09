@@ -85,7 +85,10 @@ async function fetchFromOverpass(query) {
                 })
                 if (!response.ok) continue          //busy/error, try the next server
                 const data = await response.json()
-                if (data.remark?.includes('timed out'))continue
+                if (!Array.isArray(data.elements)) {
+                    console.warn('Overpass answered without elements:', data.remark ?? data)
+                    continue
+                }
                 return data.elements
             } catch {
                 //network error, will fall through and try the next server
