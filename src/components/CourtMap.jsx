@@ -49,6 +49,9 @@ export default function CourtMap({center, isSpinning, courts = [], selectedId, o
             style: MAP_STYLE,
             center: [-98, 39], //exact middle of US longitude and latitude
             zoom: 1.5,
+            attributionControl:{
+                customAttribution: '<a href="https://www.geoapify.com/" target="_blank">Powered by Geoapify</a>',
+            },
         })
         //globe view turns on after map style finishes loading
         map.on('style.load', () => {
