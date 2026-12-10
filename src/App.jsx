@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import SearchBar from './components/SearchBar';
 import { geocodeCity } from './api/geocode';
 import {findCourts} from './api/courts';
@@ -7,6 +7,10 @@ import FilterChips from './components/FilterChips';
 import {getWeather} from './api/weather';
 import CourtMap from './components/CourtMap';
 import CourtModal from './components/CourtModal';
+import {supabase} from './lib/supabase';
+import AuthModal from './components/AuthModal';
+import AccountMenu from './components/AccountMenu';
+import {signOut} from './api/auth';
 
 export default function App() {
   //App owns the shared state.....child components get it through props
@@ -18,6 +22,29 @@ export default function App() {
   const [filter, setFilter] = useState('all');
   const [weather, setWeather] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [session, setSession] = useState(null);   //the signed-in player's session, or null
+  const [profile, setProfile] = useState(null);   //their profile row (username)
+  const [isAuthOpen, setIsAuthOpen] = useState(false);    //sign-in pop-up open?
+
+  //keep track of sign-in: check once on load, then listen for sign-in/sign-out
+  useEffect(() => {
+    supabase.auth.getSession().then(({data}) => setSession(data.session))
+    const {data: {subscription}} = supabase.auth.onAuthStateChange((_event, newSession) => {
+      setSession(newSession)
+    })
+    return () => subscription.unsubscribe()    //cleanup: stop listening
+  }, [])
+
+  //when someone signs in, load their profile (RLS only lets them read their own)
+  useEffect(() => {
+    if(!session) return
+    supabase
+      .from('profiles')
+      .select('username')
+      .eq('id', session.user.id)
+      .single()
+      .then(({data}) => setProfile(data))
+  }, [session])
   
 
   //runs when <SearchBar /> submits: city -> coordinates -> nearby courts
@@ -50,6 +77,9 @@ export default function App() {
     setIsModalOpen(true)
   }
 
+//signed-in player's username, or null when signed out (derived, not stored)
+const username = session ? profile?.username : null
+
 const visibleCourts =
   filter === 'all' ? courts : courts.filter((court) => court.type === filter)
 
@@ -67,6 +97,12 @@ return (
     <header className="app-header">
       <h1 className="logo">NEXT <span>UP</span></h1>
       <SearchBar onSearch={handleSearch} />
+      <AccountMenu
+        isSignedIn={Boolean(session)}
+        username={username}
+        onSignIn={() => setIsAuthOpen(true)}
+        onSignOut={signOut}
+      />
     </header>
 
     {isLoading && !location && <p className="status">Searching...</p>}
@@ -108,6 +144,7 @@ return (
       )}
       </div>
     </main>
+    {isAuthOpen && <AuthModal onClose={() => setIsAuthOpen(false)} />}
   </div>
 )
 }

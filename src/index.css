@@ -173,3 +173,30 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 .button-primary { background: var(--accent); color: #111; border: none; }
 .button-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* ---------- Account ---------- */
+.account { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.is-home .account { position: absolute; top: 16px; right: 20px; }
+.account-name { font-weight: 700; color: var(--text); }
+.account-button {
+  padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
+}
+.account-button:hover { background: var(--surface-hover); }
+
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-form h2 { margin: 0 40px 4px 0; font-size: 22px; }
+.auth-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.auth-form input {
+  padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text);
+}
+.auth-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.auth-form .button { flex: none; }
+.auth-form .button:disabled { opacity: 0.6; cursor: wait; }
+.auth-hint { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+.auth-switch { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
+.link-button {
+  padding: 0; border: none; background: none; color: var(--accent);
+  font-weight: 600; cursor: pointer;
+}
