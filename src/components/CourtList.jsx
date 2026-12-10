@@ -1,6 +1,6 @@
 import CourtCard from './CourtCard'
 
-export default function CourtList({courts, weather, selectedId, onSelect}) {
+export default function CourtList({courts, weather, hereNow, selectedId, onSelect}) {
     if (courts.length === 0) {
         return <p className="court-list-empty">No courts found nearby. Try another location.</p>
     }
@@ -14,6 +14,7 @@ export default function CourtList({courts, weather, selectedId, onSelect}) {
                     key={court.id}
                     court={court}
                     weather={weather}
+                    hereNow={hereNow[court.id] ?? 0}
                     isSelected={court.id === selectedId}
                     onSelect={onSelect}
                 />
