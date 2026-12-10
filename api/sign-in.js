@@ -27,9 +27,10 @@ export async function POST(request) {
   // 2. Sign in as the player with the public key, exactly as the browser would.
   const client = createClient(url, process.env.VITE_SUPABASE_PUBLISHABLE_KEY, NO_SAVED_LOGIN)
   const { data, error } = await client.auth.signInWithPassword({ email, password })
-  if (error || !data.session) 
+  if (error || !data.session) {
     console.log('[sign-in] password check failed:', error?.message ?? 'no session returned')
     return Response.json(SIGN_IN_ERROR, { status: 401 })
+  }
 
   // 3. Send back only the session tokens: never the email.
   return Response.json({
